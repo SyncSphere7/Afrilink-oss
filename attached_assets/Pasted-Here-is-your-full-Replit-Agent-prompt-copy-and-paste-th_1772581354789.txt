@@ -1,0 +1,206 @@
+Here is your full Replit Agent prompt — copy and paste this exactly:
+
+***
+
+> **Build a professional open-source Node.js SDK called `afrilink-oss` — a unified payment SDK that connects African mobile money networks (MTN MoMo, M-Pesa, Airtel Money, Orange Money, Vodacom M-Pesa, and Wave) into one consistent developer interface.**
+>
+> **Project Structure:**
+> ```
+> afrilink-oss/
+> ├── src/
+> │   ├── providers/
+> │   │   ├── mtn.js
+> │   │   ├── mpesa.js
+> │   │   ├── airtel.js
+> │   │   ├── orange.js
+> │   │   ├── vodacom.js
+> │   │   └── wave.js
+> │   ├── core/
+> │   │   ├── client.js
+> │   │   ├── webhooks.js
+> │   │   └── errors.js
+> │   └── index.js
+> ├── examples/
+> │   ├── mtn-uganda.js
+> │   ├── mpesa-kenya.js
+> │   └── airtel-uganda.js
+> ├── tests/
+> │   ├── mtn.test.js
+> │   ├── mpesa.test.js
+> │   └── airtel.test.js
+> ├── .env.example
+> ├── package.json
+> └── README.md
+> ```
+>
+> **Core Unified API — every provider must implement these exact 4 methods:**
+> ```javascript
+> const client = afrilink.init({
+>   provider: 'mtn',        // 'mtn' | 'mpesa' | 'airtel' | 'orange' | 'vodacom' | 'wave'
+>   country: 'UG',          // ISO country code: UG, KE, TZ, GH, RW, SN, CI
+>   apiKey: process.env.API_KEY,
+>   apiSecret: process.env.API_SECRET,
+>   environment: 'sandbox'  // 'sandbox' | 'production'
+> });
+>
+> await client.collect({ phone, amount, currency, reference, callbackUrl });
+> await client.disburse({ phone, amount, currency, reference, note });
+> await client.balance();
+> await client.verify({ transactionId });
+> ```
+>
+> **Provider-specific implementation details:**
+>
+> **1. MTN MoMo (`mtn.js`)**
+> - Base URL sandbox: `https://sandbox.momodeveloper.mtn.com`
+> - Auth: OAuth2 — POST to `/token` using Base64(apiKey:apiSecret), Bearer token
+> - Collections: POST `/collection/v1_0/requesttopay` with X-Reference-Id (UUID), X-Target-Environment: sandbox, Ocp-Apim-Subscription-Key header
+> - Disbursements: POST `/disbursement/v1_0/transfer`
+> - Balance: GET `/collection/v1_0/account/balance`
+> - Verify: GET `/collection/v1_0/requesttopay/{referenceId}`
+> - Auto-generate UUID v4 for X-Reference-Id on every request
+> - Handle token expiry and auto-refresh
+>
+> **2. M-Pesa Safaricom Daraja (`mpesa.js`)**
+> - Base URL sandbox: `https://sandbox.safaricom.co.ke`
+> - Auth: GET `/oauth/v1/generate?grant_type=client_credentials` with Base64(consumerKey:consumerSecret)
+> - STK Push (collect): POST `/mpesa/stkpush/v1/processrequest` — include BusinessShortCode, Password (Base64(shortcode+passkey+timestamp)), Timestamp, TransactionType: CustomerPayBillOnline
+> - B2C (disburse): POST `/mpesa/b2c/v1/paymentrequest`
+> - Balance: POST `/mpesa/accountbalance/v1/query`
+> - Transaction status: POST `/mpesa/transactionstatus/v1/query`
+> - Auto-generate Timestamp as YYYYMMDDHHmmss format
+>
+> **3. Airtel Money (`airtel.js`)**
+> - Base URL sandbox: `https://openapiuat.airtel.africa`
+> - Auth: POST `/auth/oauth2/token` with grant_type: client_credentials, client_id, client_secret
+> - Collections: POST `/merchant/v1/payments/` with X-Country, X-Currency headers
+> - Disbursements: POST `/standard/v1/disbursements/`
+> - Balance: GET `/standard/v1/users/balance`
+> - Transaction status: GET `/standard/v1/payments/{transaction_id}`
+> - Supported countries in headers: UG, KE, TZ, RW, MW, ZM
+>
+> **4. Orange Money (`orange.js`)**
+> - Base URL: `https://api.orange.com`
+> - Auth: POST `/oauth/v3/token` with client_credentials
+> - Web Payment: POST `/orange-money-webpay/dev/v1/webpayment`
+> - Include merchant key, currency, order_id, amount, return_url, cancel_url, notif_url
+> - Countries: CI (Ivory Coast), SN (Senegal), ML (Mali), CM (Cameroon), GN (Guinea)
+> - Use placeholder/skeleton with clear TODO comments for endpoints pending credential approval
+>
+> **5. Vodacom M-Pesa (`vodacom.js`)**
+> - Base URL sandbox: `https://openapi.vodacom.com`
+> - Similar OAuth2 pattern to Safaricom Daraja
+> - Countries: TZ, ZA, MZ
+> - Build skeleton with same unified interface, TODO comments for live endpoint confirmation
+>
+> **6. Wave (`wave.js`)**
+> - Base URL: `https://api.wave.com`
+> - Auth: Bearer API key (no OAuth, simpler)
+> - Checkout: POST `/v1/checkout/sessions`
+> - Countries: SN, CI, ML, BF (Burkina Faso), UG (expanding)
+> - Build with available public API docs, skeleton for missing endpoints
+>
+> **Core Client (`core/client.js`):**
+> - Factory pattern — `afrilink.init(config)` returns the correct provider instance
+> - Validate config on init (throw clear errors for missing apiKey, unsupported provider/country combo)
+> - Provider-country validation map:
+>   ```
+>   mtn: [UG, GH, RW, ZM, CM, CI, BJ, GN]
+>   mpesa: [KE, TZ, MZ, CD, LS, GH, EG]
+>   airtel: [UG, KE, TZ, RW, MW, ZM, MG, CD]
+>   orange: [CI, SN, ML, CM, GN, MG, MR]
+>   vodacom: [TZ, ZA, MZ]
+>   wave: [SN, CI, ML, BF, UG]
+>   ```
+>
+> **Webhooks (`core/webhooks.js`):**
+> - `afrilink.parseWebhook(provider, rawBody, headers)` — normalize all provider webhook formats into one standard object:
+>   ```javascript
+>   { transactionId, status, amount, currency, phone, provider, timestamp, raw }
+>   ```
+> - Handle MTN, M-Pesa, and Airtel webhook formats at minimum
+>
+> **Errors (`core/errors.js`):**
+> - Custom error classes: `AfriLinkError`, `AuthError`, `NetworkError`, `ValidationError`, `ProviderError`
+> - All errors include: `message`, `code`, `provider`, `statusCode`, `raw`
+>
+> **Environment variables (`.env.example`):**
+> ```
+> # MTN MoMo
+> MTN_API_KEY=
+> MTN_API_SECRET=
+> MTN_SUBSCRIPTION_KEY=
+> MTN_ENVIRONMENT=sandbox
+>
+> # M-Pesa Safaricom
+> MPESA_CONSUMER_KEY=
+> MPESA_CONSUMER_SECRET=
+> MPESA_SHORTCODE=
+> MPESA_PASSKEY=
+> MPESA_ENVIRONMENT=sandbox
+>
+> # Airtel Money
+> AIRTEL_CLIENT_ID=
+> AIRTEL_CLIENT_SECRET=
+> AIRTEL_ENVIRONMENT=sandbox
+>
+> # Orange Money
+> ORANGE_CLIENT_ID=
+> ORANGE_CLIENT_SECRET=
+>
+> # Vodacom
+> VODACOM_CLIENT_ID=
+> VODACOM_CLIENT_SECRET=
+>
+> # Wave
+> WAVE_API_KEY=
+> ```
+>
+> **package.json requirements:**
+> - name: `afrilink-oss`
+> - version: `0.1.0`
+> - description: `Unified open-source SDK for African mobile money payments — MTN MoMo, M-Pesa, Airtel Money, Orange Money, Vodacom, Wave`
+> - main: `src/index.js`
+> - keywords: `["africa", "mobile-money", "mtn-momo", "mpesa", "airtel-money", "payments", "fintech", "open-source", "sdk", "uganda", "kenya", "tanzania", "ghana"]`
+> - license: MIT
+> - dependencies: axios, uuid, dotenv, jest (devDependency)
+>
+> **README.md must include:**
+> - Project title: AfriLink OSS — Unified African Payments SDK
+> - Badges: npm version, license MIT, PRs welcome
+> - One-line description
+> - Supported providers table with countries
+> - Installation: `npm install afrilink-oss`
+> - Quick start code example using MTN Uganda
+> - Full API reference for all 4 methods
+> - Environment variables table
+> - Supported countries table
+> - Contributing section
+> - License: MIT
+>
+> **Examples:**
+> - `examples/mtn-uganda.js` — full working collect + verify flow with MTN sandbox
+> - `examples/mpesa-kenya.js` — STK push + status check with Daraja sandbox
+> - `examples/airtel-uganda.js` — collect + balance check skeleton
+>
+> **Tests:**
+> - Use Jest
+> - Mock axios calls — no real API calls in tests
+> - Test collect, disburse, balance, verify for MTN and M-Pesa
+> - Test error handling — invalid credentials, network errors
+> - Test webhook parsing for MTN and M-Pesa formats
+>
+> **Code quality:**
+> - Use async/await throughout, no callbacks
+> - JSDoc comments on all public methods
+> - Consistent error handling — always throw AfriLinkError subclasses, never raw errors
+> - Axios instance per provider with baseURL and default headers set on init
+> - Token caching — store OAuth tokens in memory with expiry, auto-refresh before expiry
+>
+> Use MIT license. Make the code production-quality, clean, and well-commented. This will be published on GitHub and NPM as a serious open-source project for African developers.
+
+***
+
+Paste that entire prompt into Replit Agent and let it run. It will scaffold the entire project in one shot. While it builds, open **momodeveloper.mtn.com** and **developer.safaricom.co.ke** in separate tabs on your phone and start registering for sandbox keys simultaneously.
+
+Sources
