@@ -19,6 +19,8 @@ import {
   Code2,
   Github,
   Package,
+  Map,
+  Users,
 } from "lucide-react";
 import logoPath from "@assets/IMG_0673_1772581369830.png";
 
@@ -28,6 +30,8 @@ const navItems = [
   { title: "Providers", url: "/providers", icon: Cpu },
   { title: "Webhooks", url: "/webhooks", icon: Webhook },
   { title: "Examples", url: "/examples", icon: Code2 },
+  { title: "Roadmap", url: "/roadmap", icon: Map },
+  { title: "Contributing", url: "/contributing", icon: Users },
 ];
 
 export function AppSidebar() {
@@ -95,7 +99,7 @@ export function AppSidebar() {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton asChild data-testid="nav-github">
-                  <a href="https://github.com/afrilink-oss/afrilink-oss" target="_blank" rel="noreferrer">
+                  <a href="https://github.com/SyncSphere7/Afrilink-oss" target="_blank" rel="noreferrer">
                     <Github className="w-4 h-4" />
                     <span>GitHub</span>
                   </a>
@@ -108,7 +112,7 @@ export function AppSidebar() {
 
       <SidebarFooter className="p-4 border-t border-sidebar-border">
         <p className="text-xs text-sidebar-foreground/40 leading-relaxed">
-          Unified African payments SDK for developers building on the continent.
+          Built with love for Africa's developer community.
         </p>
       </SidebarFooter>
     </Sidebar>

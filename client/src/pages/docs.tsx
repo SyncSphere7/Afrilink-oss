@@ -116,7 +116,7 @@ MTN_API_SECRET=your_api_key
 MTN_SUBSCRIPTION_KEY=your_subscription_key
 MTN_ENVIRONMENT=sandbox
 
-# M-Pesa
+# M-Pesa (Safaricom Daraja)
 MPESA_CONSUMER_KEY=your_consumer_key
 MPESA_CONSUMER_SECRET=your_consumer_secret
 MPESA_SHORTCODE=174379
@@ -126,7 +126,19 @@ MPESA_ENVIRONMENT=sandbox
 # Airtel Money
 AIRTEL_CLIENT_ID=your_client_id
 AIRTEL_CLIENT_SECRET=your_client_secret
-AIRTEL_ENVIRONMENT=sandbox`;
+AIRTEL_ENVIRONMENT=sandbox
+
+# Orange Money
+ORANGE_CLIENT_ID=your_client_id
+ORANGE_CLIENT_SECRET=your_client_secret
+ORANGE_MERCHANT_KEY=your_merchant_key
+
+# Vodacom M-Pesa
+VODACOM_CLIENT_ID=your_client_id
+VODACOM_CLIENT_SECRET=your_client_secret
+
+# Wave
+WAVE_API_KEY=your_wave_api_key`;
 
 const sections = [
   { id: "init", label: "Initialization" },

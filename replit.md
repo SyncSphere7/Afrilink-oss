@@ -4,6 +4,8 @@
 
 A professional documentation and showcase website for the `afrilink-oss` open-source SDK — a unified payment SDK that connects African mobile money networks into one consistent developer interface.
 
+GitHub: https://github.com/SyncSphere7/Afrilink-oss
+
 ## Tech Stack
 
 - **Frontend**: React + TypeScript + Vite + Tailwind CSS + shadcn/ui
@@ -31,13 +33,15 @@ A professional documentation and showcase website for the `afrilink-oss` open-so
 │   └── index.js                 # SDK entry point
 ├── client/src/
 │   ├── pages/
-│   │   ├── home.tsx             # Landing page with hero, providers, quick start
-│   │   ├── docs.tsx             # Full API reference documentation
+│   │   ├── home.tsx             # Landing: hero, providers table, sandbox keys, countries, roadmap, contributing, community
+│   │   ├── docs.tsx             # Full API reference with all 6 providers' env vars
 │   │   ├── providers.tsx        # Per-provider details with method status
 │   │   ├── webhooks.tsx         # Webhook parsing documentation
-│   │   └── examples.tsx         # Code examples by provider
+│   │   ├── examples.tsx         # Code examples by provider
+│   │   ├── roadmap.tsx          # Project roadmap with 5 phases and progress bar
+│   │   └── contributing.tsx     # Contributing guide, provider template, code standards
 │   ├── components/
-│   │   ├── app-sidebar.tsx      # Navigation sidebar with AfriLink logo
+│   │   ├── app-sidebar.tsx      # Navigation sidebar with AfriLink logo (7 nav items + resources)
 │   │   └── code-block.tsx       # Syntax-highlighted code blocks with copy
 │   └── App.tsx                  # Root with sidebar layout + theme toggle
 ├── .env.example                  # All provider env vars documented
@@ -61,11 +65,13 @@ A professional documentation and showcase website for the `afrilink-oss` open-so
 
 ## Routes
 
-- `/` — Home/Landing page
-- `/docs` — API reference documentation
+- `/` — Home/Landing page (providers, sandbox keys, countries, roadmap, contributing, community)
+- `/docs` — API reference documentation (all 6 providers' env vars)
 - `/providers` — Per-provider detail pages
 - `/webhooks` — Webhook parsing guide
 - `/examples` — Code examples by provider
+- `/roadmap` — Project roadmap with 5 phases and progress tracking
+- `/contributing` — Contributing guide with provider template and code standards
 
 ## Running Tests
 

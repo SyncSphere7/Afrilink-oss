@@ -11,6 +11,8 @@ import Docs from "@/pages/docs";
 import Providers from "@/pages/providers";
 import Webhooks from "@/pages/webhooks";
 import Examples from "@/pages/examples";
+import Contributing from "@/pages/contributing";
+import Roadmap from "@/pages/roadmap";
 import { Moon, Sun } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -59,6 +61,8 @@ function Router() {
       <Route path="/providers" component={Providers} />
       <Route path="/webhooks" component={Webhooks} />
       <Route path="/examples" component={Examples} />
+      <Route path="/contributing" component={Contributing} />
+      <Route path="/roadmap" component={Roadmap} />
       <Route component={NotFound} />
     </Switch>
   );
