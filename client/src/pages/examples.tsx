@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { CodeBlock } from "@/components/code-block";
+import { ProviderLogo } from "@/components/provider-logo";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
@@ -303,9 +304,7 @@ export default function Examples() {
               >
                 <div className="flex items-center gap-2 flex-wrap mb-0.5">
                   {ex.provider && (
-                    <span className={cn("text-xs px-1.5 py-0.5 rounded font-mono font-medium", PROVIDER_COLORS[ex.provider] || "bg-muted text-muted-foreground")}>
-                      {ex.provider}
-                    </span>
+                    <ProviderLogo provider={ex.provider} size="sm" />
                   )}
                   {ex.country && (
                     <span className="text-xs text-muted-foreground font-mono">{ex.country}</span>
@@ -343,9 +342,7 @@ export default function Examples() {
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-3">
               {example.provider && (
-                <Badge className={cn("font-mono", PROVIDER_COLORS[example.provider])}>
-                  {example.provider}
-                </Badge>
+                <ProviderLogo provider={example.provider} size="md" showName />
               )}
               {example.country && (
                 <Badge variant="outline" className="font-mono">{example.country}</Badge>

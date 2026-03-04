@@ -253,8 +253,8 @@ export default function Contributing() {
       {/* Commit Messages */}
       <section>
         <h2 className="text-xl font-bold mb-4">Commit Message Format</h2>
-        <div className="rounded-md border border-border overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="rounded-md border border-border overflow-x-auto">
+          <table className="w-full text-sm min-w-[420px]">
             <thead>
               <tr className="bg-muted border-b border-border">
                 <th className="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wide text-muted-foreground">Prefix</th>

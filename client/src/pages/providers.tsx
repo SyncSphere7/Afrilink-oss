@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { CodeBlock } from "@/components/code-block";
+import { ProviderLogo } from "@/components/provider-logo";
 import { cn } from "@/lib/utils";
 import { CheckCircle2, AlertCircle, Clock } from "lucide-react";
 
@@ -169,10 +170,7 @@ export default function Providers() {
                     : "text-muted-foreground hover-elevate"
                 )}
               >
-                <span
-                  className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-                  style={{ backgroundColor: p.color }}
-                />
+                <ProviderLogo provider={p.id} size="sm" />
                 {p.name}
               </button>
             ))}
@@ -190,10 +188,11 @@ export default function Providers() {
                 key={p.id}
                 onClick={() => setSelected(p.id)}
                 className={cn(
-                  "px-3 py-1.5 rounded-md text-sm font-medium border transition-colors",
+                  "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium border transition-colors",
                   selected === p.id ? "bg-accent text-accent-foreground border-accent" : "border-border text-muted-foreground"
                 )}
               >
+                <ProviderLogo provider={p.id} size="sm" />
                 {p.name}
               </button>
             ))}
@@ -201,10 +200,7 @@ export default function Providers() {
 
           {/* Header */}
           <div className="flex items-center gap-4">
-            <div
-              className="w-4 h-10 rounded-sm"
-              style={{ backgroundColor: provider.color }}
-            />
+            <ProviderLogo provider={provider.id} size="xl" />
             <div>
               <h1 className="text-2xl font-bold" data-testid="heading-provider-name">{provider.name}</h1>
               <p className="text-muted-foreground text-sm">{provider.fullName}</p>
@@ -212,7 +208,7 @@ export default function Providers() {
           </div>
 
           {/* Meta */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <InfoCard label="Base URL" value={provider.baseUrl} mono />
             <InfoCard label="Auth Method" value={provider.auth} />
             <InfoCard label="Countries" value={`${provider.countries.length} supported`} />

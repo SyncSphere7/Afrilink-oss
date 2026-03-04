@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { CodeBlock } from "@/components/code-block";
+import { ProviderLogo } from "@/components/provider-logo";
 
 const PARSE_CODE = `const afrilink = require('afrilink-oss');
 
@@ -143,8 +144,8 @@ export default function Webhooks() {
       {/* Provider support */}
       <section>
         <h2 className="text-xl font-bold mb-4">Provider Support</h2>
-        <div className="rounded-md border border-border overflow-hidden">
-          <table className="w-full text-sm">
+        <div className="rounded-md border border-border overflow-x-auto">
+          <table className="w-full text-sm min-w-[480px]">
             <thead>
               <tr className="bg-muted border-b border-border">
                 <th className="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wide text-muted-foreground">Provider</th>
@@ -155,7 +156,12 @@ export default function Webhooks() {
             <tbody>
               {PROVIDERS_WEBHOOK.map((p, i) => (
                 <tr key={p.id} className={i % 2 === 0 ? "bg-card" : "bg-muted/30"}>
-                  <td className="px-4 py-3 font-medium">{p.name}</td>
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <ProviderLogo provider={p.id} size="sm" />
+                      <span className="font-medium">{p.name}</span>
+                    </div>
+                  </td>
                   <td className="px-4 py-3">
                     {p.supported === true ? (
                       <Badge className="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border-0">Full</Badge>
@@ -186,7 +192,10 @@ export default function Webhooks() {
         <div className="space-y-6">
           {PROVIDERS_WEBHOOK.filter((p) => p.payload).map((p) => (
             <div key={p.id}>
-              <h3 className="text-sm font-semibold mb-2">{p.name} Payload</h3>
+              <div className="flex items-center gap-2 mb-2">
+                <ProviderLogo provider={p.id} size="sm" />
+                <h3 className="text-sm font-semibold">{p.name} Payload</h3>
+              </div>
               <CodeBlock
                 code={p.payload!}
                 language="javascript"

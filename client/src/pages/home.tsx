@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { CodeBlock } from "@/components/code-block";
+import { ProviderLogo } from "@/components/provider-logo";
 import { Link } from "wouter";
 import {
   Zap,
@@ -307,12 +308,12 @@ export default function Home() {
         <section>
           <h2 className="text-2xl font-bold mb-2">Supported Providers</h2>
           <p className="text-muted-foreground mb-6">Coverage: 30+ African countries across 6 networks.</p>
-          <div className="rounded-md border border-border overflow-hidden">
-            <table className="w-full text-sm">
+          <div className="rounded-md border border-border overflow-x-auto">
+            <table className="w-full text-sm min-w-[500px]">
               <thead>
                 <tr className="bg-muted border-b border-border">
                   <th className="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wide text-muted-foreground">Provider</th>
-                  <th className="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wide text-muted-foreground hidden sm:table-cell">Countries</th>
+                  <th className="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wide text-muted-foreground">Countries</th>
                   <th className="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wide text-muted-foreground hidden md:table-cell">Methods</th>
                   <th className="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wide text-muted-foreground">Status</th>
                 </tr>
@@ -322,11 +323,11 @@ export default function Home() {
                   <tr key={p.id} className={i % 2 === 0 ? "bg-card" : "bg-muted/30"}>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${p.color}`} />
+                        <ProviderLogo provider={p.id} size="sm" />
                         <span className="font-medium">{p.name}</span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-xs text-muted-foreground font-mono hidden sm:table-cell">{p.countries}</td>
+                    <td className="px-4 py-3 text-xs text-muted-foreground font-mono">{p.countries}</td>
                     <td className="px-4 py-3 text-xs text-muted-foreground hidden md:table-cell">{p.methods}</td>
                     <td className="px-4 py-3">
                       <Badge className={`${p.statusColor} border-0 text-xs`}>{p.status}</Badge>
@@ -413,8 +414,8 @@ export default function Home() {
         <section>
           <h2 className="text-2xl font-bold mb-2">Get Your Sandbox API Keys</h2>
           <p className="text-muted-foreground mb-6">Register at each provider's developer portal to get sandbox credentials.</p>
-          <div className="rounded-md border border-border overflow-hidden">
-            <table className="w-full text-sm">
+          <div className="rounded-md border border-border overflow-x-auto">
+            <table className="w-full text-sm min-w-[480px]">
               <thead>
                 <tr className="bg-muted border-b border-border">
                   <th className="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wide text-muted-foreground">Provider</th>
@@ -425,7 +426,7 @@ export default function Home() {
               <tbody>
                 {SANDBOX_KEYS.map((s, i) => (
                   <tr key={s.provider} className={i % 2 === 0 ? "bg-card" : "bg-muted/30"}>
-                    <td className="px-4 py-3 font-medium">{s.provider}</td>
+                    <td className="px-4 py-3 font-medium whitespace-nowrap">{s.provider}</td>
                     <td className="px-4 py-3">
                       <a href={s.url} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2 text-xs font-mono flex items-center gap-1">
                         {s.url.replace("https://", "")} <ExternalLink className="w-3 h-3" />
@@ -454,8 +455,8 @@ export default function Home() {
         <section>
           <h2 className="text-2xl font-bold mb-2">Supported Countries</h2>
           <p className="text-muted-foreground mb-6">Full country-to-provider mapping.</p>
-          <div className="rounded-md border border-border overflow-hidden">
-            <table className="w-full text-sm">
+          <div className="rounded-md border border-border overflow-x-auto">
+            <table className="w-full text-sm min-w-[360px]">
               <thead>
                 <tr className="bg-muted border-b border-border">
                   <th className="text-left px-4 py-2.5 font-semibold text-xs uppercase tracking-wide text-muted-foreground">Code</th>
