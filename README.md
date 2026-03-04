@@ -6,8 +6,8 @@
 
 [![npm version](https://img.shields.io/npm/v/afrilink-oss.svg)](https://www.npmjs.com/package/afrilink-oss)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/afrilink-oss/afrilink-oss/pulls)
-[![Made for Africa](https://img.shields.io/badge/Made%20for-Africa-orange.svg)](https://github.com/afrilink-oss/afrilink-oss)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/SyncSphere7/Afrilink-oss/pulls)
+[![Made for Africa](https://img.shields.io/badge/Made%20for-Africa-orange.svg)](https://github.com/SyncSphere7/Afrilink-oss)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org)
 
 **One interface. Six networks. 30+ African countries.**
@@ -296,8 +296,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
 
 ## Community
 
-- **Found a bug?** [Open an issue](https://github.com/afrilink-oss/afrilink-oss/issues)
-- **Have an idea?** [Start a discussion](https://github.com/afrilink-oss/afrilink-oss/discussions)
+- **Found a bug?** [Open an issue](https://github.com/SyncSphere7/Afrilink-oss/issues)
+- **Have an idea?** [Start a discussion](https://github.com/SyncSphere7/Afrilink-oss/discussions)
 - **Find this useful?** Give us a star — it helps other African developers find this project
 
 ---
